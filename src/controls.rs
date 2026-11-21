@@ -37,10 +37,11 @@ pub enum Action {
     Restore,
     Library,
     Upgrade,
+    Copy,
 }
 
 impl Action {
-    pub const ALL: [Action; 29] = [
+    pub const ALL: [Action; 30] = [
         Action::MoveUp,
         Action::MoveDown,
         Action::MoveLeft,
@@ -70,6 +71,7 @@ impl Action {
         Action::Restore,
         Action::Library,
         Action::Upgrade,
+        Action::Copy,
     ];
     /// The name used in controls.json.
     pub fn id(self) -> &'static str {
@@ -103,6 +105,7 @@ impl Action {
             Action::Restore => "restore_removed",
             Action::Library => "blueprints",
             Action::Upgrade => "upgrade",
+            Action::Copy => "copy",
         }
     }
     pub fn defaults(self) -> &'static [&'static str] {
@@ -142,6 +145,7 @@ impl Action {
             Action::Library => &["l"],
             // The upgrade planner: with an area marked, swaps its parts for their next versions.
             Action::Upgrade => &["u"],
+            Action::Copy => &[],
         }
     }
 }
