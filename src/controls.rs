@@ -145,7 +145,8 @@ impl Action {
             Action::Library => &["l"],
             // The upgrade planner: with an area marked, swaps its parts for their next versions.
             Action::Upgrade => &["u"],
-            Action::Copy => &[],
+            // Copies the part under the cursor, like a middle-click.
+            Action::Copy => &["q"],
         }
     }
 }
@@ -337,6 +338,7 @@ mod tests {
         assert_eq!(c.action(KeyCode::Char('l')), Some(Action::Library));
         assert_eq!(c.action(KeyCode::Char('u')), Some(Action::Upgrade));
         assert_eq!(c.action(KeyCode::Char('g')), Some(Action::Settings));
+        assert_eq!(c.action(KeyCode::Char('q')), Some(Action::Copy));
         for a in Action::ALL {
             assert!(!a.defaults().is_empty(), "{} has a default", a.id());
         }

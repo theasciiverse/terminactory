@@ -61,6 +61,7 @@ Main keys:
 | `f` | switch machine modes |
 | `t` / `o` | research pane / production pane (these are shortcuts to websites in the in-game browser)|
 | `b` | the in-game browser |
+| `q` | copy the part under the cursor (same as middle-click) |
 | `c` | area tool: copy, remove, upgrade |
 | `g` | settings |
 | `p`, `[` `]` | pause, speed |
