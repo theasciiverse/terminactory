@@ -37,10 +37,11 @@ pub enum Action {
     Restore,
     Library,
     Upgrade,
+    Copy,
 }
 
 impl Action {
-    pub const ALL: [Action; 29] = [
+    pub const ALL: [Action; 30] = [
         Action::MoveUp,
         Action::MoveDown,
         Action::MoveLeft,
@@ -70,6 +71,7 @@ impl Action {
         Action::Restore,
         Action::Library,
         Action::Upgrade,
+        Action::Copy,
     ];
     /// The name used in controls.json.
     pub fn id(self) -> &'static str {
@@ -103,6 +105,7 @@ impl Action {
             Action::Restore => "restore_removed",
             Action::Library => "blueprints",
             Action::Upgrade => "upgrade",
+            Action::Copy => "copy",
         }
     }
     pub fn defaults(self) -> &'static [&'static str] {
@@ -142,6 +145,8 @@ impl Action {
             Action::Library => &["l"],
             // The upgrade planner: with an area marked, swaps its parts for their next versions.
             Action::Upgrade => &["u"],
+            // Copies the part under the cursor, like a middle-click.
+            Action::Copy => &["q"],
         }
     }
 }
@@ -333,6 +338,7 @@ mod tests {
         assert_eq!(c.action(KeyCode::Char('l')), Some(Action::Library));
         assert_eq!(c.action(KeyCode::Char('u')), Some(Action::Upgrade));
         assert_eq!(c.action(KeyCode::Char('g')), Some(Action::Settings));
+        assert_eq!(c.action(KeyCode::Char('q')), Some(Action::Copy));
         for a in Action::ALL {
             assert!(!a.defaults().is_empty(), "{} has a default", a.id());
         }

@@ -853,6 +853,9 @@ impl App {
                 let s = self.lift_size;
                 self.say(format!("Next elevator: {s}x{s}, holds {} items", 10 * s * s));
             }
+            Action::Copy => {
+                self.copy_here();
+            }
         }
     }
 
