@@ -5,9 +5,9 @@ This is the Asciiverse packaging of
 snipedbywifi (Apache-2.0, `LICENSE`), a cosy idle factory game for the
 terminal in Rust and Ratatui, with an in-game browser full of written
 lore. Upstream is the `upstream` remote; this build is upstream's `main`
-at `6d76220` (2026-11-15), version 0.1.0 (not yet released upstream), so
-our tags read `v0.1.0+20261115-av.N`. The `asciiverse` branch carries the
-changes below, one commit each.
+at `55a7319` (2026-11-23), merged on 2026-12-06, version 0.1.0 (not yet
+released upstream), so our tags read `v0.1.0+20261123-av.N`. The `asciiverse` branch carries
+the changes below, one commit each.
 
 ## Code
 
